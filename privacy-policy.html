@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — BMC Schedule</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #1b2333;
+      --muted: #5b6577;
+      --navy: #0b1f3a;
+      --accent: #2f6fdb;
+      --border: #d9e1ee;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a1424;
+        --card: #122038;
+        --ink: #eaf0fa;
+        --muted: #9aa8c0;
+        --navy: #eaf0fa;
+        --accent: #6ea3f7;
+        --border: #273e63;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 32px auto;
+      padding: 36px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(11, 31, 58, 0.06);
+    }
+    h1 {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 28px;
+    }
+    h2 {
+      margin-top: 28px;
+      color: var(--navy);
+      font-size: 19px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for BMC Schedule</h1>
+    <p class="meta">
+      Package name: <code>edu.bmc.schedule</code> &nbsp;|&nbsp;
+      Developer: Dr M Fouad &nbsp;|&nbsp;
+      Effective date: December 29, 2026
+    </p>
+
+    <p>
+      <strong>BMC Schedule</strong> is a staff timetable and personal reminder application for
+      Batterjee Medical College (BMC) faculty and staff. Your privacy is important to us. This
+      policy explains what information the app processes, how it is stored, and the controls
+      available to you.
+    </p>
+
+    <h2>1. Information Processed</h2>
+    <ul>
+      <li>
+        <strong>Database connection settings (user-entered):</strong> When you choose to connect
+        to a BMC MySQL (<code>bmcdb</code>) server, you enter the host, port, database name, and
+        read-only username/password directly in the app. The app connects directly to your
+        configured server over SSL/TLS in read-only mode to retrieve your teaching timetable and
+        academic holiday dates.
+      </li>
+      <li>
+        <strong>Staff sign-in information:</strong> Your email, name, or staff ID and password are
+        used solely to verify your identity against your configured BMC database. The app also
+        provides an offline <em>Demo Mode</em> with sample data that requires no credentials or
+        network connection.
+      </li>
+      <li>
+        <strong>Schedule cache &amp; personal activities:</strong> Resolved teaching sessions,
+        academic holidays, and any personal activities you create (such as office hours, meetings,
+        research blocks, or reminders) are stored locally on your device.
+      </li>
+      <li>
+        <strong>Notification preferences:</strong> Reminder lead times, mute toggles, and daily
+        morning summary settings are stored locally on your device.
+      </li>
+    </ul>
+
+    <h2>2. How Data Is Stored &amp; Protected</h2>
+    <ul>
+      <li>
+        Credentials and active session details are stored locally using Android Keystore–backed
+        <code>EncryptedSharedPreferences</code>.
+      </li>
+      <li>
+        Cached timetable records and personal activities are stored locally in an on-device Room
+        SQLite database.
+      </li>
+      <li>
+        Android cloud backup is disabled (<code>android:allowBackup="false"</code>) so app data is
+        not automatically backed up to external cloud drives.
+      </li>
+      <li>
+        All database connections use encrypted SSL/TLS transport and disable cleartext HTTP traffic.
+      </li>
+    </ul>
+
+    <h2>3. No Ads, Analytics, or Third-Party Sharing</h2>
+    <p>
+      BMC Schedule does <strong>not</strong> contain advertisements, third-party analytics SDKs,
+      behavioral tracking, or social media trackers. We do <strong>not</strong> sell, rent, or share
+      your personal information with third parties, and the developer does not operate an external
+      server that collects your app data.
+    </p>
+
+    <h2>4. Permissions Used</h2>
+    <ul>
+      <li><strong>Internet &amp; Network State:</strong> To sync your schedule from your configured BMC MySQL server.</li>
+      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> To deliver upcoming session reminders, personal activity reminders, schedule change alerts, and daily morning summaries.</li>
+      <li><strong>Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code>):</strong> To trigger timely session and activity reminders (with graceful fallback to inexact scheduling if permission is not granted).</li>
+      <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> To restore scheduled local reminders after your device restarts.</li>
+      <li><strong>Wake Lock (<code>WAKE_LOCK</code>):</strong> Used by Android background work (<code>WorkManager</code>) to reliably complete periodic schedule syncs and reminders.</li>
+    </ul>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>
+      Because your data lives locally on your device, you have full control at all times:
+    </p>
+    <ul>
+      <li>Tap <strong>Sign Out</strong> inside the app to clear your active staff session and cached sync timestamp.</li>
+      <li>Clear app storage in Android Settings or <strong>uninstall the app</strong> to permanently delete all locally stored credentials, cached schedules, personal activities, and preferences.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      BMC Schedule is intended solely for adult college faculty and staff (18 years and older) and
+      does not knowingly collect information from children.
+    </p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>
+      If we update this Privacy Policy, we will post the revised version at this URL and update the
+      effective date at the top of the page.
+    </p>
+
+    <footer>
+      Questions or requests? Contact developer Dr M Fouad at
+      <a href="mailto:mohmicro@gmail.com">mohmicro@gmail.com</a>.
+    </footer>
+  </main>
+</body>
+</html>
