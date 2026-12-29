@@ -88,8 +88,7 @@
       <li>
         <strong>Staff login:</strong> Your user ID (email, name or staff ID) is sent to the BMC
         Schedule database to find your staff record. Your password is checked on your phone
-        against that record; it is not saved by the app. The app also has an offline
-        <em>Demo Mode</em> with sample data that needs no account or network connection.
+        against that record; it is not saved by the app.
       </li>
       <li>
         <strong>Your staff record:</strong> Your name, email, branch, disciplines, academic title
@@ -98,6 +97,13 @@
       <li>
         <strong>Your schedule:</strong> Your teaching sessions and the college's holidays are read
         from the BMC Schedule database and stored on your phone. The app does not change them.
+      </li>
+      <li>
+        <strong>Your branch's schedule:</strong> The Schedule Viewer shows the teaching sessions of
+        your branch and program (Super Administrators can choose others), with the names of their
+        staff. These sessions, with the staff members' names and email addresses for the search, are
+        read from the BMC Schedule database when you open the viewer. They are not stored on your
+        phone and are gone when you log out or close the app.
       </li>
       <li>
         <strong>Notification preferences:</strong> Reminder lead times, mute toggles, and daily
@@ -134,7 +140,7 @@
     <ul>
       <li><strong>Internet &amp; Network State:</strong> To load your schedule from the BMC Schedule database.</li>
       <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> To show reminders of upcoming sessions and office hours, schedule change alerts and the daily summary.</li>
-      <li><strong>Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code>):</strong> To show reminders on time (with graceful fallback to inexact scheduling if permission is not granted).</li>
+      <li><strong>Exact Alarms (<code>USE_EXACT_ALARM</code>, or <code>SCHEDULE_EXACT_ALARM</code> on Android 12):</strong> To show the reminders of your sessions and office hours on time.</li>
       <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> To restore scheduled local reminders after your device restarts.</li>
       <li><strong>Wake Lock (<code>WAKE_LOCK</code>):</strong> Used by Android background work (<code>WorkManager</code>) to reliably complete periodic schedule syncs and reminders.</li>
     </ul>
