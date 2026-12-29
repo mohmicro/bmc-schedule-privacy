@@ -86,22 +86,18 @@
     <h2>1. Information Processed</h2>
     <ul>
       <li>
-        <strong>Database connection settings (user-entered):</strong> When you choose to connect
-        to a BMC MySQL (<code>bmcdb</code>) server, you enter the host, port, database name, and
-        read-only username/password directly in the app. The app connects directly to your
-        configured server over SSL/TLS in read-only mode to retrieve your teaching timetable and
-        academic holiday dates.
+        <strong>Staff login:</strong> Your user ID (email, name or staff ID) is sent to the BMC
+        Schedule database to find your staff record. Your password is checked on your phone
+        against that record; it is not saved by the app. The app also has an offline
+        <em>Demo Mode</em> with sample data that needs no account or network connection.
       </li>
       <li>
-        <strong>Staff sign-in information:</strong> Your email, name, or staff ID and password are
-        used solely to verify your identity against your configured BMC database. The app also
-        provides an offline <em>Demo Mode</em> with sample data that requires no credentials or
-        network connection.
+        <strong>Your staff record:</strong> Your name, email, branch, disciplines, academic title
+        and office hours are read from the BMC Schedule database to show your profile.
       </li>
       <li>
-        <strong>Schedule cache &amp; personal activities:</strong> Resolved teaching sessions,
-        academic holidays, and any personal activities you create (such as office hours, meetings,
-        research blocks, or reminders) are stored locally on your device.
+        <strong>Your schedule:</strong> Your teaching sessions and the college's holidays are read
+        from the BMC Schedule database and stored on your phone. The app does not change them.
       </li>
       <li>
         <strong>Notification preferences:</strong> Reminder lead times, mute toggles, and daily
@@ -112,19 +108,18 @@
     <h2>2. How Data Is Stored &amp; Protected</h2>
     <ul>
       <li>
-        Credentials and active session details are stored locally using Android Keystore–backed
+        Your staff record and login state are stored on your phone using Android Keystore–backed
         <code>EncryptedSharedPreferences</code>.
       </li>
       <li>
-        Cached timetable records and personal activities are stored locally in an on-device Room
-        SQLite database.
+        Your schedule is stored on your phone in the app's own database.
       </li>
       <li>
         Android cloud backup is disabled (<code>android:allowBackup="false"</code>) so app data is
         not automatically backed up to external cloud drives.
       </li>
       <li>
-        All database connections use encrypted SSL/TLS transport and disable cleartext HTTP traffic.
+        The connection to the BMC Schedule database is encrypted (SSL/TLS).
       </li>
     </ul>
 
@@ -132,15 +127,14 @@
     <p>
       BMC Schedule does <strong>not</strong> contain advertisements, third-party analytics SDKs,
       behavioral tracking, or social media trackers. We do <strong>not</strong> sell, rent, or share
-      your personal information with third parties, and the developer does not operate an external
-      server that collects your app data.
+      your personal information with third parties. The app connects only to the BMC Schedule database.
     </p>
 
     <h2>4. Permissions Used</h2>
     <ul>
-      <li><strong>Internet &amp; Network State:</strong> To sync your schedule from your configured BMC MySQL server.</li>
-      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> To deliver upcoming session reminders, personal activity reminders, schedule change alerts, and daily morning summaries.</li>
-      <li><strong>Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code>):</strong> To trigger timely session and activity reminders (with graceful fallback to inexact scheduling if permission is not granted).</li>
+      <li><strong>Internet &amp; Network State:</strong> To load your schedule from the BMC Schedule database.</li>
+      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> To show reminders of upcoming sessions and office hours, schedule change alerts and the daily summary.</li>
+      <li><strong>Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code>):</strong> To show reminders on time (with graceful fallback to inexact scheduling if permission is not granted).</li>
       <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> To restore scheduled local reminders after your device restarts.</li>
       <li><strong>Wake Lock (<code>WAKE_LOCK</code>):</strong> Used by Android background work (<code>WorkManager</code>) to reliably complete periodic schedule syncs and reminders.</li>
     </ul>
@@ -150,8 +144,8 @@
       Because your data lives locally on your device, you have full control at all times:
     </p>
     <ul>
-      <li>Tap <strong>Sign Out</strong> inside the app to clear your active staff session and cached sync timestamp.</li>
-      <li>Clear app storage in Android Settings or <strong>uninstall the app</strong> to permanently delete all locally stored credentials, cached schedules, personal activities, and preferences.</li>
+      <li>Tap <strong>Logout</strong> on the Personal page to remove your staff record and schedule from the phone and stop its reminders.</li>
+      <li>Clear app storage in Android Settings or <strong>uninstall the app</strong> to delete everything the app has stored on your phone. This includes personal activities entered in versions before 1.1.0, which the app no longer shows.</li>
     </ul>
 
     <h2>6. Children's Privacy</h2>
